@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurdish Subtitle AI - وەرگێڕی ژێرنوسی یوتوب بۆ کوردی</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Tahoma', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts for Kurdish/Arabic support -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-green-500 selection:text-white">
+
+    <!-- Navigation Header -->
+    <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div
+                    class="bg-gradient-to-tr from-green-600 to-emerald-400 p-2.5 rounded-xl shadow-lg shadow-green-900/20 text-white">
+                    <i data-lucide="languages" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span
+                        class="text-xl font-extrabold bg-gradient-to-r from-white via-slate-200 to-green-400 bg-clip-text text-transparent">کورد
+                        ژێرنوس <span
+                            class="text-xs px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 border border-green-500/30">زیرەکی
+                            دەستکرد</span></span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#features"
+                    class="hidden sm:inline-block text-sm text-slate-300 hover:text-white transition">تایبەتمەندییەکان</a>
+                <a href="#how-it-works"
+                    class="hidden sm:inline-block text-sm text-slate-300 hover:text-white transition">چۆنیەتی
+                    کارکردن</a>
+                <button id="theme-toggle"
+                    class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                    <i data-lucide="moon" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero & Input Section -->
+    <main class="flex-grow">
+        <section class="relative overflow-hidden py-16 lg:py-24">
+            <!-- Background glow effects -->
+            <div
+                class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-green-600/10 rounded-full blur-3xl pointer-events-none">
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-green-400 text-xs font-medium mb-6 shadow-inner">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 animate-pulse"></i>
+                    <span>وەرگێڕانی ئۆتۆماتیکی ڤیدیۆ بۆ کوردی بە زیرەکی دەستکرد</span>
+                </div>
+
+                <h1
+                    class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                    هەر لینکێکی یوتوب بکە بە <span
+                        class="bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent">ژێرنوسی
+                        کوردی</span>
+                </h1>
+
+                <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
+                    بە یارمەتی پێشکەوتوترین مۆدێلەکانی ناسینەوەی دەنگ و وەرگێڕان، لە چەند چرکەیەکدا ژێرنوسی ڕێک و پێک بۆ
+                    ڤیدیۆکانت بە سۆرانی و بادینی دروست بکە.
+                </p>
+
+                <!-- URL Input Card -->
+                <div
+                    class="bg-slate-900/90 border border-slate-800 p-4 sm:p-6 rounded-3xl shadow-2xl backdrop-blur-xl text-right">
+                    <form id="subtitle-form" class="space-y-4">
+                        <div class="relative">
+                            <div
+                                class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400">
+                                <i data-lucide="link" class="w-5 h-5"></i>
+                            </div>
+                            <input type="url" id="youtube-url" required
+                                placeholder="لینک لێرە دابنێ (بۆ نموونە: https://www.youtube.com/watch?v=...)"
+                                class="w-full pr-12 pl-4 py-4 bg-slate-950 border border-slate-800 rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition text-sm sm:text-base">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Source Language -->
+                            <div>
+                                لەکۆتایدا زمانی سەرەکی ڤیدیۆکە دیاری بکە:
+                                <select id="source-lang"
+                                    class="w-full mt-1.5 px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-green-500 transition text-sm">
+                                    <option value="auto">دەستنیشانکردنی خۆکار (Auto Detect)</option>
+                                    <option value="en" selected>ئینگلیزی (English)</option>
+                                    <option value="ar">عەرەبی (Arabic)</option>
+                                    <option value="tr">تورکی (Turkish)</option>
+                                </select>
+                            </div>
+                            <!-- Target Language -->
+                            <div>
+                                زاراوەی وەرگێڕان (زمانی ئامانج):
+                                <select id="target-lang"
+                                    class="w-full mt-1.5 px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-green-500 transition text-sm">
+                                    <option value="ckb" selected>کوردی - سۆرانی (Sorani)</option>
+                                    <option value="kmr">کوردی - بادینی (Badini)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full mt-2 py-4 px-6 bg-gradient-to-r from-green-600 to-emerald-500 hover:from-green-500 hover:to-emerald-400 text-white font-bold rounded-2xl shadow-lg shadow-green-600/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2 text-base cursor-pointer">
+                            <i data-lucide="wand-2" class="w-5 h-5"></i>
+                            <span>دەستپێکردنی دروستکردنی ژێرنوس</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processing State View (Hidden by default) -->
+        <div id="processing-view" class="hidden max-w-3xl mx-auto px-4 py-12 text-center">
+            <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+                <div
+                    class="w-16 h-16 mx-auto mb-6 bg-green-500/10 border border-green-500/30 rounded-2xl flex items-center justify-center text-green-400 animate-bounce">
+                    <i data-lucide="cpu" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">ژێرنوسەکە لە دروستکردندایە...</h3>
+                <p id="status-message" class="text-slate-400 text-sm mb-8">تکایە کەمێک چاوەڕوان بێ، پرۆسەکە چەند چرکەیەک
+                    دەخایەنێت.</p>
+
+                <!-- Progress Steps -->
+                <div class="space-y-4 max-w-md mx-auto text-right">
+                    <div id="step-1"
+                        class="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800 transition">
+                        <div
+                            class="w-6 h-6 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 text-xs font-bold step-icon">
+                            1</div>
+                        <span class="text-sm text-slate-300">داگرتنی زانیاری و دەنگی ڤیدیۆ لە یوتوب</span>
+                    </div>
+                    <div id="step-2"
+                        class="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800 transition opacity-50">
+                        <div
+                            class="w-6 h-6 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 text-xs font-bold step-icon">
+                            2</div>
+                        <span class="text-sm text-slate-300">گۆڕینی دەنگ بۆ نووسین (Speech-to-Text)</span>
+                    </div>
+                    <div id="step-3"
+                        class="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800 transition opacity-50">
+                        <div
+                            class="w-6 h-6 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 text-xs font-bold step-icon">
+                            3</div>
+                        <span class="text-sm text-slate-300">وەرگێڕانی تێکستەکە بۆ زمانی کوردی</span>
+                    </div>
+                    <div id="step-4"
+                        class="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800 transition opacity-50">
+                        <div
+                            class="w-6 h-6 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 text-xs font-bold step-icon">
+                            4</div>
+                        <span class="text-sm text-slate-300">ڕێکخستنی کاتەکان و دروستکردنی فایلی SRT</span>
+                    </div>
+                </div>
+
+                <!-- Progress bar -->
+                <div class="w-full bg-slate-950 rounded-full h-2.5 mt-8 overflow-hidden border border-slate-800">
+                    <div id="progress-bar"
+                        class="bg-gradient-to-r from-green-600 to-emerald-400 h-2.5 rounded-full w-0 transition-all duration-300">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results View (Hidden by default) -->
+        <div id="results-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8">
+            <div
+                class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-green-500/20 text-green-400 flex items-center justify-center">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">ژێرنوسی کوردی بە سەرکەوتوویی دروستکرا!</h3>
+                        <p class="text-xs text-slate-400">دەتوانیت سەیری کەمێک پیشەسازییەکی پێشوەختە بکەیت یان فایلی
+                            ژێرنوسەکە دابەزێنیت.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="download-srt-btn"
+                        class="px-4 py-2.5 bg-green-600 hover:bg-green-500 text-white font-medium rounded-xl text-sm transition flex items-center gap-2 cursor-pointer shadow-lg shadow-green-600/20">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>داگرتنی فایلی SRT</span>
+                    </button>
+                    <button id="reset-btn"
+                        class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-xl text-sm transition">
+                        لینکێکی تر
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dual Pane Display -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Video Simulator Pane (Left/Top) -->
+                <div
+                    class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col">
+                    <div class="relative aspect-video bg-black flex items-center justify-center group">
+                        <!-- Placeholder Thumbnail simulating youtube player -->
+                        <img id="video-thumbnail"
+                            src="https://placehold.co/800x450/111827/22c55e?text=YouTube+Video+Preview"
+                            alt="Video Preview" class="w-full h-full object-cover opacity-90">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <button id="play-preview-btn"
+                                class="w-16 h-16 rounded-full bg-green-600 hover:bg-green-500 text-white flex items-center justify-center shadow-xl transition transform hover:scale-105">
+                                <i data-lucide="play" class="w-8 h-8 fill-current translate-x-0.5"></i>
+                            </button>
+                        </div>
+                        <!-- Simulated Subtitle Overlay on Video -->
+                        <div id="video-subtitle-overlay" class="absolute bottom-6 left-6 right-6 text-center">
+                            <span
+                                class="inline-block bg-black/75 text-white px-4 py-1.5 rounded-lg text-sm sm:text-base font-medium backdrop-blur-sm border border-white/10">
+                                بە خێر هاتن بۆ سیستەمی زیرەکی دەستکرد بۆ دروستکردنی ژێرنوسی کوردی.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-900 flex items-center justify-between border-t border-slate-800">
+                        <div>
+                            <h4 id="video-title-display" class="font-bold text-white text-base">ڤیدیۆی نموونەیی یوتوب -
+                                پڕۆژەی ژێرنوس</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">کاتی گشتی: ٣:٤٥ خولەک • وەرگێڕدراو بۆ سۆرانی</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-400 text-xs">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span>
+                            <span>ئامادەیە بۆ بینین</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtitles List / Timestamps Pane (Right/Bottom) -->
+                <div
+                    class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col h-[500px]">
+                    <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/50">
+                        <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                            <i data-lucide="file-text" class="w-4 h-4 text-green-400"></i>
+                            <span>دەقی ژێرنوسەکان و کاتەکان</span>
+                        </h4>
+                        <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">SRT Format</span>
+                    </div>
+                    <div id="subtitles-container" class="flex-grow overflow-y-auto p-4 space-y-3">
+                        <!-- Dynamic sub items will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 border-t border-slate-900 bg-slate-900/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-white mb-4">تایبەتمەندییە سەرەکییەکانی سیستەم</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">بۆچی ئەم وێبسایتە باشترین هەڵبژاردەیە بۆ وەرگێڕانی
+                        ڤیدیۆکانت؟</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div
+                        class="bg-slate-900 border border-slate-800 p-6 rounded-3xl hover:border-green-500/50 transition">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-green-500/10 text-green-400 flex items-center justify-center mb-4">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">خێرایی لە کارکردندا</h3>
+                        <p class="text-slate-400 text-sm">بە چەند چرکەیەکی کەم ڤیدیۆکە دەخوێنرێتەوە و ژێرنوسەکەی ئامادە
+                            دەکرێت بێ ماندووبوون.</p>
+                    </div>
+                    <div
+                        class="bg-slate-900 border border-slate-800 p-6 rounded-3xl hover:border-green-500/50 transition">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-green-500/10 text-green-400 flex items-center justify-center mb-4">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">پشتیوانی زاراوە کوردییەکان</h3>
+                        <p class="text-slate-400 text-sm">دەتوانیت وەرگێڕانەکە بکەیتە سەر شێوەزاری سۆرانی یان بادینی بە
+                            شێوازێکی سروشتی.</p>
+                    </div>
+                    <div
+                        class="bg-slate-900 border border-slate-800 p-6 rounded-3xl hover:border-green-500/50 transition">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-green-500/10 text-green-400 flex items-center justify-center mb-4">
+                            <i data-lucide="download-cloud" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">داگرتنی ئاسانی SRT</h3>
+                        <p class="text-slate-400 text-sm">دەتوانى فایلی ژێرنوسەکە دابەزێنیت و لە پرۆگرامەکانی مۆنتێر و
+                            پلەیەرەکاندا بەکاریبهێنیت.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-900/40 py-8 text-center text-sm text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>هەموو مافەکان پارێزراون © ٢٠٢٦ - کورد ژێرنوس AI</p>
+            <div class="flex items-center gap-4 text-xs">
+                <a href="#" class="hover:text-slate-300 transition">سیاسەتی تایبەتمەندی</a>
+                <a href="#" class="hover:text-slate-300 transition">مەرجەکانی بەکارهێنان</a>
+                <a href="#" class="hover:text-slate-300 transition">پەیوەندیمان پێوە بکە</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // DOM Elements
+        const form = document.getElementById('subtitle-form');
+        const youtubeUrlInput = document.getElementById('youtube-url');
+        const processingView = document.getElementById('processing-view');
+        const resultsView = document.getElementById('results-view');
+        const heroSection = form.closest('section');
+        const progressBar = document.getElementById('progress-bar');
+        const statusMessage = document.getElementById('status-message');
+        const subtitlesContainer = document.getElementById('subtitles-container');
+        const resetBtn = document.getElementById('reset-btn');
+        const downloadSrtBtn = document.getElementById('download-srt-btn');
+        const themeToggle = document.getElementById('theme-toggle');
+
+        // Mock Subtitle Dataset
+        const mockSubtitles = [
+            { start: "00:01", end: "00:04", text: "سڵاو هاوڕێیان، بەخێر هاتن بۆ ئەم ڤیدیۆ نوێیە." },
+            { start: "00:05", end: "00:09", text: "ئەمڕۆ باس لە گرنگی زیرەکی دەستکرد دەکەین لە ژیانماندا." },
+            { start: "00:10", end: "00:14", text: "چۆن دە توانین بە شێوازێکی زیرەک کارەکانمان خێرا بکەین؟" },
+            { start: "00:15", end: "00:19", text: "یەکێک لە ئامرازە هەرە بەهێزەکان پایتۆن و مۆدێلەکانی وەرگێڕانن." },
+            { start: "00:20", end: "00:25", text: "لێرەدا ئێمە فێر دەبین چۆن ژێرنوس بۆ هەر ڤیدیۆیەک دروست بکەین." },
+            { start: "00:26", end: "00:30", text: "هیوای سود و بینینێکی خۆش بۆ هەمووان دەخوازم." }
+        ];
+
+        // Theme toggler simulation
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            themeToggle.innerHTML = isDark ? '<i data-lucide="moon" class="w-5 h-5"></i>' : '<i data-lucide="sun" class="w-5 h-5"></i>';
+            lucide.createIcons();
+        });
+
+        // Form Submit Handler
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const url = youtubeUrlInput.value.trim();
+            if (!url) return;
+
+            // Hide hero/form and show processing view
+            heroSection.style.display = 'none';
+            processingView.classList.remove('hidden');
+
+            // Simulate progress steps
+            simulateProcessing();
+        });
+
+        function simulateProcessing() {
+            let progress = 0;
+            const steps = [
+                { el: document.getElementById('step-1'), msg: 'لە داگرتنی زانیاری ڤیدیۆ لە یوتوب...', progress: 25 },
+                { el: document.getElementById('step-2'), msg: 'لە ناسینەوەی دەنگ و گۆڕینی بۆ نووسین...', progress: 50 },
+                { el: document.getElementById('step-3'), msg: 'لە وەرگێڕانی تێکستەکە بۆ زمانی کوردی...', progress: 75 },
+                { el: document.getElementById('step-4'), msg: 'ئامادەکردنی فایلی کۆتایی و کاتەکان...', progress: 100 }
+            ];
+
+            let currentStepIndex = 0;
+
+            const interval = setInterval(() => {
+                progress += 5;
+                progressBar.style.width = `${progress}%`;
+
+                if (progress === 25) {
+                    updateStepState(1);
+                } else if (progress === 50) {
+                    updateStepState(2);
+                } else if (progress === 75) {
+                    updateStepState(3);
+                } else if (progress === 100) {
+                    updateStepState(4);
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        processingView.classList.add('hidden');
+                        resultsView.classList.remove('hidden');
+                        renderSubtitles();
+                    }, 600);
+                }
+            }, 150);
+        }
+
+        function updateStepState(stepNum) {
+            for (let i = 1; i <= 4; i++) {
+                const stepEl = document.getElementById(`step-${i}`);
+                const iconEl = stepEl.querySelector('.step-icon');
+                if (i <= stepNum) {
+                    stepEl.classList.remove('opacity-50');
+                    stepEl.classList.add('border-green-500/50', 'bg-slate-900');
+                    iconEl.classList.remove('bg-slate-800', 'text-slate-400');
+                    iconEl.classList.add('bg-green-600', 'text-white');
+                    if (i === stepNum) {
+                        statusMessage.textContent = stepEl.querySelector('span').textContent + '...';
+                    }
+                }
+            }
+        }
+
+        // Render Subtitles List
+        function renderSubtitles() {
+            subtitlesContainer.innerHTML = '';
+            mockSubtitles.forEach((sub, index) => {
+                const item = document.createElement('div');
+                item.className = "p-3 rounded-xl bg-slate-950 border border-slate-800/80 hover:border-green-500/30 transition flex items-start gap-3 cursor-pointer group";
+                item.innerHTML = `
+                    <span class="text-xs px-2 py-1 rounded bg-slate-900 text-green-400 font-mono border border-slate-800">${sub.start}</span>
+                    <p class="text-sm text-slate-200 group-hover:text-green-300 transition">${sub.text}</p>
+                `;
+                subtitlesContainer.appendChild(item);
+            });
+        }
+
+        // Reset button
+        resetBtn.addEventListener('click', () => {
+            resultsView.classList.add('hidden');
+            heroSection.style.display = 'block';
+            youtubeUrlInput.value = '';
+            progressBar.style.width = '0%';
+            // Reset step UI
+            for (let i = 1; i <= 4; i++) {
+                const stepEl = document.getElementById(`step-${i}`);
+                if (i > 1) stepEl.classList.add('opacity-50');
+                stepEl.classList.remove('border-green-500/50', 'bg-slate-900');
+            }
+        });
+
+        // Download SRT Mock
+        downloadSrtBtn.addEventListener('click', () => {
+            let srtContent = "";
+            mockSubtitles.forEach((sub, idx) => {
+                srtContent += `${idx + 1}\n00:${sub.start},000 --> 00:${sub.end},000\n${sub.text}\n\n`;
+            });
+
+            const blob = new Blob([srtContent], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'kurdish-subtitle.srt';
+            link.click();
+        });
+    </script>
+</body>
+
+</html>
